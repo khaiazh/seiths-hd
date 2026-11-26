@@ -75,7 +75,10 @@ async function load(){
   const {FFmpeg}=FFmpegWASM,{toBlobURL}=FFmpegUtil;
   const b="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
   const worker=await toBlobURL("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js","text/javascript");
+  const e="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm";
   const tries=[
+    async()=>({classWorkerURL:worker,coreURL:await toBlobURL(e+"/ffmpeg-core.js","text/javascript"),wasmURL:await toBlobURL(e+"/ffmpeg-core.wasm","application/wasm")}),
+    async()=>({classWorkerURL:worker,coreURL:e+"/ffmpeg-core.js",wasmURL:e+"/ffmpeg-core.wasm"}),
     async()=>({classWorkerURL:worker,coreURL:await toBlobURL(b+"/ffmpeg-core.js","text/javascript"),wasmURL:await toBlobURL(b+"/ffmpeg-core.wasm","application/wasm")}),
     async()=>({classWorkerURL:worker,coreURL:b+"/ffmpeg-core.js",wasmURL:b+"/ffmpeg-core.wasm"})
   ];
