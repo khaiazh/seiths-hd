@@ -3,54 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tool Video HD</title>
+<title>K+HD · Video HD untuk TikTok, IG &amp; Status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f0eeea;--card:#fff;--ink:#1c1c1a;--mut:#6b6a66;--acc:#ee6444;--line:#ddd9d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#232321;--ink:#f2f0ec;--mut:#a09d96;--line:#38372f}}
-:root[data-theme="dark"]{--bg:#171716;--card:#232321;--ink:#f2f0ec;--mut:#a09d96;--line:#38372f}
+:root{--bg:#f0eeea;--card:#fff;--ink:#1c1c1a;--mut:#6b6a66;--acc:#0a6cff;--acc2:#12d6ff;--line:#e2ded6;--shadow:0 8px 30px rgba(0,0,0,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#222220;--ink:#f4f2ee;--mut:#a5a29b;--line:#38372f;--shadow:0 8px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#141413;--card:#222220;--ink:#f4f2ee;--mut:#a5a29b;--line:#38372f;--shadow:0 8px 30px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:28px;margin:0 0 4px}h1 span{color:var(--acc)}
-p.sub{color:var(--mut);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-label.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:26px 12px;text-align:center;cursor:pointer;color:var(--mut)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;
+background-image:radial-gradient(circle at 100% 0,rgba(10,108,255,.13),transparent 45%),radial-gradient(circle at 0 100%,rgba(18,214,255,.12),transparent 40%);background-attachment:fixed}
+main{max-width:480px;margin:0 auto;padding:22px 18px 48px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo{height:38px;width:auto;display:block}
+.brand b{font-family:"Bebas Neue",Impact,sans-serif;font-size:28px;letter-spacing:1px;font-weight:400}
+.brand b i{font-style:normal;color:var(--acc)}.brand b{margin-left:-4px}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:var(--acc);text-transform:uppercase}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:64px;line-height:.92;margin:6px 0 12px;letter-spacing:.5px}
+h1 span{color:var(--acc);display:block}
+p.sub{color:var(--mut);margin:0 0 22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chips span{font-size:12px;font-weight:600;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.step{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.step em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+label.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--acc);border-radius:18px;padding:28px 14px;text-align:center;cursor:pointer;background:var(--card);box-shadow:var(--shadow);transition:.15s}
+label.drop:active{transform:scale(.98)}
+label.drop .ic{font-size:34px}label.drop b{font-size:16px;word-break:break-all}label.drop small{color:var(--mut)}
 input[type=file]{display:none}
-.presets{display:grid;gap:8px}
-.presets label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
-.presets small{display:block;color:var(--mut)}
-button{width:100%;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-progress{width:100%;height:10px;margin-top:12px}
-#log{font-size:12px;color:var(--mut);white-space:pre-wrap;max-height:120px;overflow:auto;margin-top:8px}
-a.dl{display:block;text-align:center;margin-top:12px;font-weight:700;color:var(--acc)}
-video{width:100%;border-radius:10px;margin-top:12px;max-height:50vh}
-.warn{font-size:13px;color:var(--mut)}
+.ig{display:flex;align-items:center;margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 14px}
+.ig:focus-within{border-color:var(--acc)}
+.ig span{font-weight:800;color:var(--mut);margin-right:4px}
+.ig input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:600 16px Inter,system-ui,sans-serif;padding:14px 0;min-width:0}
+.hint{display:block;margin:6px 4px 0;color:var(--mut);font-size:12px}
+.stars{display:flex;gap:6px;margin:8px 0}
+.stars button{flex:1;border:2px solid var(--line);background:var(--bg);color:var(--mut);border-radius:12px;font-size:20px;padding:8px 0;cursor:pointer}
+.stars button.on{border-color:var(--acc);color:#f5a623;background:var(--card)}
+.rvform textarea{width:100%;min-height:80px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;padding:10px;resize:vertical}
+.rvform .sbtn{width:100%;margin-top:8px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:800 15px Inter,system-ui,sans-serif;padding:13px;cursor:pointer}
+.rvmsg{font-size:13px;margin-top:6px;color:var(--mut)}
+a.dl.dis{opacity:.4;pointer-events:none}
+.wall{display:grid;gap:10px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rev .h{display:flex;justify-content:space-between;font-weight:800;font-size:14px}.rev .h i{font-style:normal;color:#f5a623;letter-spacing:1px}
+.rev p{margin:4px 0 0;font-size:14px;word-break:break-word}
+.avg{font-weight:800;font-size:15px;margin-bottom:2px}
+.presets{display:grid;gap:10px}
+.presets label{display:block;cursor:pointer}
+.presets input{position:absolute;opacity:0;pointer-events:none}
+.pc{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;transition:.15s}
+.pc .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--bg);flex:none}
+.pc b{display:block;font-size:15px}.pc small{color:var(--mut);font-size:12.5px;display:block;line-height:1.35}
+.pc .tag{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.08em;background:var(--bg);padding:3px 8px;border-radius:999px;color:var(--mut);flex:none}
+.presets input:checked+.pc{border-color:var(--acc);box-shadow:0 0 0 4px rgba(10,108,255,.16)}
+.presets input:checked+.pc .ico{background:var(--acc)}
+#go{width:100%;margin-top:22px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:17px;font:800 17px Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 24px rgba(10,108,255,.35)}
+#go:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.prog{display:flex;align-items:center;gap:10px;margin-top:14px}
+progress{flex:1;height:10px;border-radius:99px;overflow:hidden;appearance:none;-webkit-appearance:none;border:0;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:linear-gradient(90deg,var(--acc),var(--acc2))}progress::-moz-progress-bar{background:var(--acc)}
+#pct{font-weight:800;font-size:13px;min-width:38px;text-align:right}
+details{margin-top:12px;font-size:12px;color:var(--mut)}
+#log{white-space:pre-wrap;max-height:130px;overflow:auto;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.res{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+.res h3{margin:2px 0 10px;font-size:15px}
+.res video{width:100%;border-radius:12px;max-height:55vh;background:#000}
+a.dl{display:block;text-align:center;margin-top:12px;background:var(--ink);color:var(--bg);border-radius:999px;padding:14px;font-weight:800;text-decoration:none}
+.foot{margin-top:28px;text-align:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
 <main>
-<h1>VIDEO <span>HD</span></h1>
-<p class="sub">Proses terus dalam browser. Video tak dihantar ke mana-mana server.</p>
+<div class="brand"><svg class="logo" viewBox="0 0 122 60" aria-label="K+"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12d6ff"/><stop offset="1" stop-color="#0a3cff"/></linearGradient></defs><g fill="var(--ink)"><polygon points="8,54 22,6 36,6 22,54"/><polygon points="29,34 58,6 76,6 38,42" opacity=".72"/><polygon points="36,36 50,30 78,54 60,54"/></g><g transform="translate(8 0) skewX(-12)" fill="url(#g)"><rect x="84" y="22" width="30" height="12" rx="4"/><rect x="93" y="12" width="12" height="32" rx="4"/></g></svg><b>HD</b></div>
+<div class="eyebrow">HD untuk TikTok · Reels · Status</div>
+<h1>VIDEO KAU<span>JADI HD.</span></h1>
+<p class="sub">K+HD tukar video kau jadi tajam terus dalam browser. Video tak dihantar ke mana-mana server.</p>
+<div class="chips"><span>🔒 Privasi</span><span>⚡ Tanpa upload</span><span>🎬 3 preset</span></div>
 
-<div class="card">
-<label class="drop" id="drop" for="file">Tekan untuk pilih video</label>
+<div class="step"><em>1</em>Pilih video &amp; isi IG</div>
+<label class="drop" id="drop" for="file"><span class="ic">🎞️</span><b>Tekan untuk pilih video</b><small>MP4 / MOV dari galeri</small></label>
 <input type="file" id="file" accept="video/*">
+<div class="ig"><span>@</span><input id="ig" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="nama_instagram_kau"></div>
+<small class="hint">Wajib diisi. Nama IG disimpan untuk rekod dan dipaparkan bersama review kau. Video kau tak dihantar ke mana-mana.</small>
+
+<div class="step"><em>2</em>Pilih platform</div>
+<div class="presets">
+<label><input type="radio" name="p" value="status" checked><div class="pc"><div class="ico">💬</div><div><b>Status WhatsApp</b><small>Tanpa encode semula, laju</small></div><span class="tag">LAJU</span></div></label>
+<label><input type="radio" name="p" value="tiktok"><div class="pc"><div class="ico">🎵</div><div><b>TikTok</b><small>1080x1920 · H.264 · 30fps · ~10 Mbps</small></div><span class="tag">HD</span></div></label>
+<label><input type="radio" name="p" value="reels"><div class="pc"><div class="ico">📸</div><div><b>Instagram Reels</b><small>1080x1920 · H.264 · 30fps · ~8 Mbps</small></div><span class="tag">HD</span></div></label>
 </div>
 
-<div class="card presets">
-<label><input type="radio" name="p" value="status" checked><span><b>Status WhatsApp</b><small>Tukar container sahaja (tanpa encode semula), laju</small></span></label>
-<label><input type="radio" name="p" value="tiktok"><span><b>TikTok</b><small>1080x1920, H.264, 30fps, ~10 Mbps</small></span></label>
-<label><input type="radio" name="p" value="reels"><span><b>Instagram Reels</b><small>1080x1920, H.264, 30fps, ~8 Mbps</small></span></label>
-</div>
-
-<button id="go" disabled>Mula proses</button>
-<progress id="bar" value="0" max="100" hidden></progress>
-<div id="log"></div>
+<div class="step"><em>3</em>Proses</div>
+<button id="go" disabled>Mula proses →</button>
+<div class="prog"><progress id="bar" value="0" max="100" hidden></progress><span id="pct"></span></div>
 <div id="out"></div>
-<p class="warn">Prototaip. Encode dalam browser agak perlahan untuk video panjang. Muat turun ffmpeg dari CDN diperlukan sekali.</p>
+<details id="dt"><summary>Log teknikal</summary><div id="log"></div></details>
+<div class="step"><em>★</em>Review pengguna</div>
+<div id="wall" class="wall"><small class="hint">Memuatkan...</small></div>
+<div class="foot">K+HD · proses dalam browser, video panjang ambil masa lebih lama</div>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
 <script>
@@ -61,12 +111,69 @@ const PRESETS={
   reels:{args:["-vf","scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2","-r","30","-c:v","libx264","-preset","veryfast","-crf","19","-maxrate","9M","-bufsize","18M","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart"],ext:"mp4"}
 };
 let ff=null,file=null;
+const igVal=()=>$("ig").value.trim().replace(/^@/,"");
+const igOk=()=>/^[A-Za-z0-9._]{1,30}$/.test(igVal());
+const chk=()=>{$("go").disabled=!(file&&igOk())};
+try{const sv=localStorage.getItem("kh_ig");if(sv)$("ig").value=sv}catch(e){}
+$("ig").addEventListener("input",chk);
+const SB_URL="ISI_SUPABASE_URL",SB_KEY="ISI_ANON_KEY";
+const sbOn=()=>!SB_URL.startsWith("ISI")&&!SB_KEY.startsWith("ISI");
+const sb=(p,o={})=>fetch(SB_URL+"/rest/v1/"+p,{...o,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(o.headers||{})}});
+function track(preset){
+  try{localStorage.setItem("kh_ig",igVal())}catch(e){}
+  if(!sbOn())return;
+  sb("uploads",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({ig:igVal(),preset:preset,filename:file.name.slice(0,120),size_mb:+(file.size/1048576).toFixed(1)})}).catch(()=>{});
+}
+async function loadWall(){
+  const w=$("wall");
+  if(!sbOn()){w.innerHTML='<small class="hint">Review belum diaktifkan.</small>';return}
+  try{
+    const r=await sb("reviews?select=ig,rating,comment&order=created_at.desc&limit=20");
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();w.innerHTML="";
+    if(!d.length){w.innerHTML='<small class="hint">Belum ada review. Jadi yang pertama!</small>';return}
+    const av=d.reduce((a,x)=>a+x.rating,0)/d.length;
+    const t=document.createElement("div");t.className="avg";t.textContent="★ "+av.toFixed(1)+" · "+d.length+" review terkini";w.appendChild(t);
+    d.forEach(x=>{
+      const c=document.createElement("div");c.className="rev";
+      const h=document.createElement("div");h.className="h";
+      const n=document.createElement("span");n.textContent="@"+x.ig;
+      const st=document.createElement("i");st.textContent="★".repeat(x.rating)+"☆".repeat(5-x.rating);
+      h.append(n,st);const p=document.createElement("p");p.textContent=x.comment;
+      c.append(h,p);w.appendChild(c);
+    });
+  }catch(e){w.innerHTML='<small class="hint">Review tak dapat dimuatkan sekarang.</small>'}
+}
+function showResult(url,outName,preset){
+  const gate=sbOn();
+  $("out").innerHTML='<div class="res"><h3>✅ Siap! Preview video</h3><video controls playsinline src="'+url+'"></video>'+
+  (gate?'<div class="rvform"><h3 style="margin-top:14px">Beri review untuk muat turun</h3><div class="stars" id="st">'+[1,2,3,4,5].map(i=>'<button type="button" data-v="'+i+'">★</button>').join("")+'</div><textarea id="cm" maxlength="300" placeholder="Macam mana pengalaman guna K+HD?"></textarea><button type="button" class="sbtn" id="rvb">Hantar review</button><div class="rvmsg" id="rvm"></div></div>':"")+
+  '<a class="dl'+(gate?' dis':'')+'" id="dla"'+(gate?'':' href="'+url+'" download="'+outName+'"')+'>⬇ Muat turun video</a></div>';
+  if(!gate)return;
+  let rate=0;
+  $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rate=+b.dataset.v;[...$("st").children].forEach((x,i)=>x.classList.toggle("on",i<rate))});
+  $("rvb").addEventListener("click",async()=>{
+    const c=$("cm").value.trim(),m=$("rvm");
+    if(!rate||c.length<3){m.textContent="Pilih bintang dan tulis sekurang-kurangnya 3 huruf.";return}
+    $("rvb").disabled=true;m.textContent="Menghantar...";
+    try{
+      const r=await sb("reviews",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({ig:igVal(),rating:rate,comment:c,preset:preset})});
+      if(!r.ok)throw new Error(r.status);
+      m.textContent="Terima kasih! Muat turun dah dibuka.";
+      const a=$("dla");a.href=url;a.download=outName;a.classList.remove("dis");
+      $("rvb").hidden=true;loadWall();
+    }catch(e){m.textContent="Gagal hantar review, cuba lagi.";$("rvb").disabled=false}
+  });
+}
+loadWall();
+
+function setP(v){v=Math.min(100,Math.max(0,v));$("bar").value=v;$("pct").textContent=Math.round(v)+"%"}
 const log=t=>{const l=$("log");l.textContent+=t+"\n";l.scrollTop=l.scrollHeight};
 
 $("file").addEventListener("change",e=>{
   file=e.target.files[0]||null;
-  $("drop").textContent=file?file.name:"Tekan untuk pilih video";
-  $("go").disabled=!file;
+  $("drop").innerHTML=file?'<span class="ic">✅</span><b>'+file.name.replace(/</g,"")+'</b><small>'+(file.size/1048576).toFixed(1)+' MB · tekan untuk tukar</small>':'<span class="ic">🎞️</span><b>Tekan untuk pilih video</b><small>MP4 / MOV dari galeri</small>';
+  chk();
 });
 
 async function load(){
@@ -88,7 +195,7 @@ async function load(){
       log("Cara "+(i+1)+"...");
       const f=new FFmpeg();
       f.on("log",({message})=>log(message));
-      f.on("progress",({progress})=>{$("bar").value=Math.min(100,Math.max(0,progress*100))});
+      f.on("progress",({progress})=>{setP(progress*100)});
       await f.load(await tries[i]());
       ff=f;return ff;
     }catch(e){
@@ -99,8 +206,8 @@ async function load(){
 }
 
 $("go").addEventListener("click",async()=>{
-  const btn=$("go");btn.disabled=true;$("out").innerHTML="";$("log").textContent="";
-  $("bar").hidden=false;$("bar").value=0;
+  const btn=$("go");btn.disabled=true;track(document.querySelector("input[name=p]:checked").value);btn.textContent="Memproses...";$("out").innerHTML="";$("log").textContent="";
+  $("bar").hidden=false;setP(0);
   try{
     log("Memuatkan ffmpeg...");
     const f=await load();
@@ -112,12 +219,12 @@ $("go").addEventListener("click",async()=>{
     if(rc!==0)throw new Error("ffmpeg gagal (kod "+rc+")");
     const data=await f.readFile(outName);
     const url=URL.createObjectURL(new Blob([data.buffer],{type:"video/mp4"}));
-    $("out").innerHTML='<video controls playsinline src="'+url+'"></video><a class="dl" href="'+url+'" download="'+outName+'">Muat turun video</a>';
-    $("bar").value=100;
+    showResult(url,outName,key);
+    setP(100);
     await f.deleteFile("in");await f.deleteFile(outName);
   }catch(err){
-    log("Ralat: "+(err && err.message ? err.message : String(err)));
-  }finally{btn.disabled=false}
+    log("Ralat: "+(err && err.message ? err.message : String(err)));$("dt").open=true;
+  }finally{chk();btn.textContent="Mula proses →"}
 });
 </script>
 </body>
