@@ -73,16 +73,26 @@ async function load(){
   if(ff)return ff;
   if(!window.FFmpegWASM||!window.FFmpegUtil)throw new Error("Skrip ffmpeg tak dapat dimuat (CDN disekat).");
   const {FFmpeg}=FFmpegWASM,{toBlobURL}=FFmpegUtil;
-  ff=new FFmpeg();
-  ff.on("log",({message})=>log(message));
-  ff.on("progress",({progress})=>{$("bar").value=Math.min(100,Math.max(0,progress*100))});
   const b="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
-  await ff.load({
-    classWorkerURL:await toBlobURL("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js","text/javascript"),
-    coreURL:await toBlobURL(b+"/ffmpeg-core.js","text/javascript"),
-    wasmURL:await toBlobURL(b+"/ffmpeg-core.wasm","application/wasm")
-  });
-  return ff;
+  const worker=await toBlobURL("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js","text/javascript");
+  const tries=[
+    async()=>({classWorkerURL:worker,coreURL:await toBlobURL(b+"/ffmpeg-core.js","text/javascript"),wasmURL:await toBlobURL(b+"/ffmpeg-core.wasm","application/wasm")}),
+    async()=>({classWorkerURL:worker,coreURL:b+"/ffmpeg-core.js",wasmURL:b+"/ffmpeg-core.wasm"})
+  ];
+  let lastErr;
+  for(let i=0;i<tries.length;i++){
+    try{
+      log("Cara "+(i+1)+"...");
+      const f=new FFmpeg();
+      f.on("log",({message})=>log(message));
+      f.on("progress",({progress})=>{$("bar").value=Math.min(100,Math.max(0,progress*100))});
+      await f.load(await tries[i]());
+      ff=f;return ff;
+    }catch(e){
+      lastErr=e;log("Cara "+(i+1)+" gagal: "+(e&&e.message?e.message:String(e)));
+    }
+  }
+  throw lastErr;
 }
 
 $("go").addEventListener("click",async()=>{
