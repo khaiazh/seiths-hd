@@ -103,7 +103,7 @@ $("go").addEventListener("click",async()=>{
     $("bar").value=100;
     await f.deleteFile("in");await f.deleteFile(outName);
   }catch(err){
-    log("Ralat: "+err.message);
+    log("Ralat: "+(err && err.message ? err.message : String(err)));
   }finally{btn.disabled=false}
 });
 </script>
