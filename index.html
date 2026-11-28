@@ -116,9 +116,9 @@ const igOk=()=>/^[A-Za-z0-9._]{1,30}$/.test(igVal());
 const chk=()=>{$("go").disabled=!(file&&igOk())};
 try{const sv=localStorage.getItem("kh_ig");if(sv)$("ig").value=sv}catch(e){}
 $("ig").addEventListener("input",chk);
-const SB_URL="ISI_SUPABASE_URL",SB_KEY="ISI_ANON_KEY";
+const SB_URL="https://ovmcusaynorongxsksxu.supabase.co",SB_KEY="sb_publishable_oKWAs9NEBux4UPAwDy3B-g_q4fhXFgR";
 const sbOn=()=>!SB_URL.startsWith("ISI")&&!SB_KEY.startsWith("ISI");
-const sb=(p,o={})=>fetch(SB_URL+"/rest/v1/"+p,{...o,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(o.headers||{})}});
+const sb=(p,o={})=>fetch(SB_URL+"/rest/v1/"+p,{...o,headers:{apikey:SB_KEY,...(SB_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SB_KEY}:{}),"Content-Type":"application/json",...(o.headers||{})}});
 function track(preset){
   try{localStorage.setItem("kh_ig",igVal())}catch(e){}
   if(!sbOn())return;
