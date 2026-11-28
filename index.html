@@ -129,7 +129,7 @@ async function loadWall(){
   if(!sbOn()){w.innerHTML='<small class="hint">Review belum diaktifkan.</small>';return}
   try{
     const r=await sb("reviews?select=ig,rating,comment&order=created_at.desc&limit=20");
-    if(!r.ok)throw new Error(r.status);
+    if(!r.ok)throw new Error(r.status+" "+(await r.text()).slice(0,160));
     const d=await r.json();w.innerHTML="";
     if(!d.length){w.innerHTML='<small class="hint">Belum ada review. Jadi yang pertama!</small>';return}
     const av=d.reduce((a,x)=>a+x.rating,0)/d.length;
@@ -142,7 +142,7 @@ async function loadWall(){
       h.append(n,st);const p=document.createElement("p");p.textContent=x.comment;
       c.append(h,p);w.appendChild(c);
     });
-  }catch(e){w.innerHTML='<small class="hint">Review tak dapat dimuatkan sekarang.</small>'}
+  }catch(e){w.textContent="Review tak dapat dimuatkan: "+(e&&e.message?e.message:e)}
 }
 function showResult(url,outName,preset){
   const gate=sbOn();
@@ -158,11 +158,11 @@ function showResult(url,outName,preset){
     $("rvb").disabled=true;m.textContent="Menghantar...";
     try{
       const r=await sb("reviews",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({ig:igVal(),rating:rate,comment:c,preset:preset})});
-      if(!r.ok)throw new Error(r.status);
+      if(!r.ok)throw new Error(r.status+" "+(await r.text()).slice(0,160));
       m.textContent="Terima kasih! Muat turun dah dibuka.";
       const a=$("dla");a.href=url;a.download=outName;a.classList.remove("dis");
       $("rvb").hidden=true;loadWall();
-    }catch(e){m.textContent="Gagal hantar review, cuba lagi.";$("rvb").disabled=false}
+    }catch(e){m.textContent="Gagal hantar review: "+(e&&e.message?e.message:e);$("rvb").disabled=false}
   });
 }
 loadWall();
