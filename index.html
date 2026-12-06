@@ -117,6 +117,7 @@ const chk=()=>{$("go").disabled=!(file&&igOk())};
 try{const sv=localStorage.getItem("kh_ig");if(sv)$("ig").value=sv}catch(e){}
 $("ig").addEventListener("input",chk);
 const SB_URL="https://ovmcusaynorongxsksxu.supabase.co",SB_KEY="sb_publishable_oKWAs9NEBux4UPAwDy3B-g_q4fhXFgR";
+const REVIEW_ON=false; // tukar ke true bila Supabase dah berfungsi
 const sbOn=()=>!SB_URL.startsWith("ISI")&&!SB_KEY.startsWith("ISI");
 const sb=(p,o={})=>fetch(SB_URL+"/rest/v1/"+p,{...o,headers:{apikey:SB_KEY,...(SB_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SB_KEY}:{}),"Content-Type":"application/json",...(o.headers||{})}});
 function track(preset){
@@ -126,6 +127,7 @@ function track(preset){
 }
 async function loadWall(){
   const w=$("wall");
+  if(!REVIEW_ON){w.hidden=true;w.previousElementSibling.hidden=true;return}
   if(!sbOn()){w.innerHTML='<small class="hint">Review belum diaktifkan.</small>';return}
   try{
     const r=await sb("reviews?select=ig,rating,comment&order=created_at.desc&limit=20");
@@ -145,7 +147,7 @@ async function loadWall(){
   }catch(e){w.textContent="Review tak dapat dimuatkan: "+(e&&e.message?e.message:e)}
 }
 function showResult(url,outName,preset){
-  const gate=sbOn();
+  const gate=REVIEW_ON&&sbOn();
   $("out").innerHTML='<div class="res"><h3>✅ Siap! Preview video</h3><video controls playsinline src="'+url+'"></video>'+
   (gate?'<div class="rvform"><h3 style="margin-top:14px">Beri review untuk muat turun</h3><div class="stars" id="st">'+[1,2,3,4,5].map(i=>'<button type="button" data-v="'+i+'">★</button>').join("")+'</div><textarea id="cm" maxlength="300" placeholder="Macam mana pengalaman guna K+HD?"></textarea><button type="button" class="sbtn" id="rvb">Hantar review</button><div class="rvmsg" id="rvm"></div></div>':"")+
   '<a class="dl'+(gate?' dis':'')+'" id="dla"'+(gate?'':' href="'+url+'" download="'+outName+'"')+'>⬇ Muat turun video</a></div>';
